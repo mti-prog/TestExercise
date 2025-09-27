@@ -9,7 +9,7 @@ import com.geeks.testexercise.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
-    private var i = 0
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
@@ -21,6 +21,7 @@ class MainActivity : AppCompatActivity() {
             insets
         }
         val pref = SharedPreferences(this)
+        var i = pref.saveCounter()
         binding.tvResult.text = pref.saveCounter().toString()
         binding.btn.setOnClickListener {
             i++
