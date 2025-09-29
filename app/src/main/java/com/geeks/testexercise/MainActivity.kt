@@ -1,5 +1,6 @@
 package com.geeks.testexercise
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -26,6 +27,12 @@ class MainActivity : AppCompatActivity() {
             i++
             pref.editCounter(i)
             binding.tvResult.text = pref.saveCounter().toString()
+        }
+
+        binding.btnResult.setOnClickListener {
+            val intent = Intent(this, ResultScreen::class.java)
+            intent.putExtra(Keys.MOVE, binding.tvResult.text)
+            startActivity(intent)
         }
     }
 }
