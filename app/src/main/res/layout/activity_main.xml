@@ -25,13 +25,6 @@
         android:layout_height="wrap_content"
         android:text="+"/>
 
-    <Button
-        android:id="@+id/btn_result"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:backgroundTint="@color/black"
-        android:text="Move to result activity"
-        android:textAllCaps="true"/>
 
 
 </LinearLayout>

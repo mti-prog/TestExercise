@@ -11,6 +11,9 @@ import com.geeks.testexercise.databinding.ActivityMainBinding
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private var i = 0
+    private var pos = true
+
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
@@ -24,15 +27,19 @@ class MainActivity : AppCompatActivity() {
         val pref = SharedPreferences(this)
         binding.tvResult.text = pref.saveCounter().toString()
         binding.btn.setOnClickListener {
-            i++
+            if (pos) {
+                if (i < 10) {
+                    i++
+                    if (i == 10) pos = false
+                }
+            } else {
+                if (i > 0) {
+                    i--
+                    if (i == 0) pos = true
+                }
+            }
             pref.editCounter(i)
             binding.tvResult.text = pref.saveCounter().toString()
-        }
-
-        binding.btnResult.setOnClickListener {
-            val intent = Intent(this, ResultScreen::class.java)
-            intent.putExtra(Keys.MOVE, binding.tvResult.text)
-            startActivity(intent)
         }
     }
 }
